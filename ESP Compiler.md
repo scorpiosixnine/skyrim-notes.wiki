@@ -20,15 +20,15 @@ The compiler should be a command line tool, but also a DLL so that other tools c
 
 The source format should be text-based. A single ESP file should be represented as a _directory_. 
 
-Each record in this should be represented as a text file (for simple records), or a subdirectory containing a text source file and additional binary resource files.
+Each record in this should be represented as a text file (for simple records), or a subdirectory containing a text source file and additional binary resource files. Groups should be represented as subdirectories.
 
 ## Compilation
 
 The compiler should be able to take the contents of a `.esps` (ESP source) folder, and turn it into an `.esp` file.
 
-Initially this should be a fairly dumb mechanical process where every record and field has to be defined explicitly.
+Initially this should be a fairly dumb mechanical process where every record and field has to be defined explicitly. Ordering of records in the output file should be determined by an alphabetical sort of the file names, so that it is deterministic. The files names themselves should be independent of the actual output, so that they can be semantically meaningful.
 
-Eventually it could be made more sophisticated so that the compiler is able to error-check the contents, and/or synthesise parts of the file that can be automatically determined.
+Eventually it could be made more sophisticated so that the compiler is able to error-check the contents, and/or synthesise parts of the file that can be automatically determined. For example possibly file could be automatically processed into editorIDs (although there may be reasons why that wouldn't be a good idea).
 
 ## Decompilation
 
